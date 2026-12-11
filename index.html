@@ -128,6 +128,20 @@ input[type=range]{width:100%;accent-color:var(--blue);height:44px}
 .route h3{font-size:19px;margin:14px 0 6px}
 .route p{color:var(--mut);font-size:15.5px}
 @media(max-width:900px){.route{grid-template-columns:minmax(0,1fr);gap:22px}.route::before{left:26px;right:auto;top:0;bottom:0;width:14px;height:auto}.route::after{left:32px;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px dashed #fff}.route li{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:18px;padding:0}.route .st{grid-row:span 2}.route h3{margin-top:8px}}
+/* instructeur + echte geslaagden */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:28px;display:block}
+.about ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.about li{padding-left:26px;position:relative}
+.about li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:7px;border-left:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(-45deg)}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.about img{max-width:460px}}
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.vid{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--navy)}
+.vid video,.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(8,19,48,.75));border:0;cursor:pointer;color:#fff}
+.vid .pl i{width:64px;height:64px;border-radius:50%;background:var(--blue);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.vid span{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--navy);font:600 13px Outfit,sans-serif;padding:3px 10px;border-radius:999px;pointer-events:none}
+@media(max-width:900px){.vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* wall + reviews */
 .wall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:32px}
 .ph{aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;background:var(--royal)}
@@ -135,7 +149,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:44px}
 .ph span{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--navy);font:600 13px Outfit,sans-serif;padding:3px 10px;border-radius:999px}
 @media(max-width:900px){.wall{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-.rev{background:var(--card);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.rev{background:var(--bg);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
 .rev .stars{color:var(--blue);font-size:20px;letter-spacing:2px}
 .rev .who{font-weight:600;margin-top:auto}
 .rev .who small{display:block;font-weight:400;color:var(--mut)}
@@ -185,6 +199,7 @@ footer a:hover{color:#fff}
       <li><a href="#pakketten">Pakketten</a></li>
       <li><a href="#rekenhulp">Rekenhulp</a></li>
       <li><a href="#route">Jouw route</a></li>
+      <li><a href="#instructeur">Instructeur</a></li>
       <li><a href="#geslaagd">Geslaagd</a></li>
       <li><a href="#vragen">Vragen</a></li>
     </ul>
@@ -288,7 +303,23 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band alt" id="pakketten">
+<section class="band alt" id="instructeur">
+  <div class="wrap about">
+    <img src="media/instructeur.jpg" alt="Instructeur van OneWayToGo met het lesbord voor het CBR-examencentrum" width="900" height="1200" loading="lazy">
+    <div>
+      <h2>Je instructeur</h2>
+      <p class="lead">Bij OneWayToGo rijd je met een vaste instructeur die je van de eerste les tot de dag van je examen begeleidt. Hij kent de examenroutes rond het CBR en weet waar examinatoren op letten.</p>
+      <ul>
+        <li>Rustige, duidelijke uitleg</li>
+        <li>Vertrouwd met de examenroutes in de regio</li>
+        <li>Mee tot aan het CBR op je examendag</li>
+      </ul>
+      <a class="btn" href="#contact" style="margin-top:24px">Plan je gratis proefles</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pakketten">
   <div class="wrap">
     <h2>Pakketten en prijzen</h2>
     <p class="lead">Geen verrassingen achteraf. Alle lessen duren 60 minuten en het CBR-examen is bij de examenpakketten inbegrepen.</p>
@@ -297,7 +328,7 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band" id="rekenhulp">
+<section class="band alt" id="rekenhulp">
   <div class="wrap">
     <h2>Hoeveel lessen heb jij nodig?</h2>
     <p class="lead">Beantwoord vier vragen en zie direct een schatting van je aantal lessen, de kosten en wanneer je examen kunt doen.</p>
@@ -325,7 +356,7 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band alt" id="route">
+<section class="band" id="route">
   <div class="wrap">
     <h2>Zo kom je aan je rijbewijs</h2>
     <p class="lead">Zes stappen, en bij elke stap weet je wat er komt. Je mag vanaf 16½ jaar beginnen met lessen en vanaf 17 jaar examen doen.</p>
@@ -333,17 +364,17 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<section class="band" id="geslaagd">
+<section class="band alt" id="geslaagd">
   <div class="wrap">
     <h2>Geslaagd!</h2>
-    <p class="lead">Elke geslaagde leerling krijgt een plek op onze muur. Straks hangt jouw foto hier ook.</p>
-    <div class="wall" id="wall"></div>
+    <p class="lead">Net geslaagd bij het CBR en meteen voor de camera. Hoor het van onze leerlingen zelf.</p>
+    <div class="vids"><div class="vid"><video src="media/video-1.mp4" poster="media/video-1.jpg" preload="none" playsinline></video><button class="pl" type="button" aria-label="Speel video 1 af"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></button><span>Geslaagd!</span></div><div class="vid"><video src="media/video-2.mp4" poster="media/video-2.jpg" preload="none" playsinline></video><button class="pl" type="button" aria-label="Speel video 2 af"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></button><span>Geslaagd!</span></div><div class="vid"><video src="media/video-3.mp4" poster="media/video-3.jpg" preload="none" playsinline></video><button class="pl" type="button" aria-label="Speel video 3 af"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></i></button><span>Geslaagd!</span></div><div class="vid"><img src="media/geslaagd-1.jpg" alt="Geslaagde leerling met het OneWayToGo lesbord" loading="lazy"><span>Geslaagd!</span></div></div>
     <div class="revs" id="revs"></div>
-    <p class="note">Voorbeeldtegels en voorbeeldreviews: vervang ze door echte foto's (met toestemming) en echte Google-reviews van leerlingen.</p>
+    <p class="note">De geschreven reviews zijn voorbeelden: vervang ze door echte Google-reviews van leerlingen.</p>
   </div>
 </section>
 
-<section class="band alt" id="vragen">
+<section class="band" id="vragen">
   <div class="wrap faq">
     <div>
       <h2>Veelgestelde vragen</h2>
@@ -412,11 +443,6 @@ const st=[
 const ico=['M4 20 C8 14 12 10 20 4M14 4h6v6','M5 4h11l3 3v13H5zM9 10h6M9 14h6','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5','M5 12l4 4 10-10M4 20h16','M4 4v16M4 5h13l-3 4 3 4H4','M3 7h18v12H3zM7 12h5M7 15h3M15 11h3v4h-3z'];
 document.getElementById('steps').innerHTML=st.map((s,i)=>`<li><div class="st"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${ico[i]}"/></svg></div><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
 
-const tones=['#2441ae','#3d7ff7','#0c1c3d','#5b8ff0','#1d4bb4','#2f62d8'];
-const skin=['#f1c7a5','#c98d63','#8d5a3b','#e8b48c','#a86b45','#f5d3b8'];
-const hair=['#2b1c12','#0f0f12','#6b3e1f','#c9a25a','#1a1410','#3c2a1c'];
-const mon=['jan','feb','mrt','apr','mei','jun'];
-document.getElementById('wall').innerHTML=tones.map((t,i)=>`<div class="ph"><svg viewBox="0 0 100 125" preserveAspectRatio="xMidYMid slice"><rect width="100" height="125" fill="${t}"/><circle cx="80" cy="22" r="26" fill="#fff" opacity=".1"/><path d="M14 125 C14 92 30 84 50 84 S86 92 86 125Z" fill="#fff" opacity=".92"/><rect x="44" y="66" width="12" height="20" fill="${skin[i]}"/><circle cx="50" cy="54" r="17" fill="${skin[i]}"/><path d="M33 52 C33 34 67 32 67 52 C62 44 44 44 33 52Z" fill="${hair[i]}"/><rect x="58" y="96" width="26" height="17" rx="3" fill="#ffd94a" transform="rotate(-12 71 104)"/><text x="71" y="108" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="9" fill="#0c1c3d" transform="rotate(-12 71 104)">B</text></svg><span>${['2','5','11','17','23','28'][i]} ${mon[i]}</span></div>`).join('');
 
 const rv=[
   ['Super geduldige instructeur. Ik was heel zenuwachtig, maar na een paar lessen voelde ik me al veel zekerder. In één keer geslaagd!','Voorbeeldnaam','Geslaagd in schakel'],
@@ -473,6 +499,7 @@ form.addEventListener('submit',e=>{
 });
 document.getElementById('yr').textContent=new Date().getFullYear();
 }
+document.querySelectorAll('.vid .pl').forEach(b=>b.addEventListener('click',()=>{const v=b.parentNode.querySelector('video');document.querySelectorAll('.vid video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;b.remove();v.play()}));
 </script>
 </body>
 </html>
